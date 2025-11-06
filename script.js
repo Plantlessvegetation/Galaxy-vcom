@@ -8,7 +8,7 @@
  * 1. Configuration
  * 2. Event Listeners (DOM Ready)
  * 3. WhatsApp Link Initialization
- * 4. Mobile Navigation Toggle
+ * 4. Mobile Navigation Toggle (Upgraded)
  * 5. Smooth Scrolling Helper
  * 6. Dynamic Year
  * 7. Scroll Animations (IntersectionObserver)
@@ -81,7 +81,7 @@ function initWhatsAppLinks() {
 
 
 // --------------------------------------------
-// 4. Mobile Navigation Toggle
+// 4. Mobile Navigation Toggle (Upgraded)
 // --------------------------------------------
 function initMobileNav() {
     const navToggle = document.querySelector('.nav-toggle');
@@ -93,19 +93,49 @@ function initMobileNav() {
         return;
     }
 
-    // Toggle nav open/close
-    navToggle.addEventListener('click', () => {
-        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', !isExpanded);
-        document.body.classList.toggle('nav-open');
+    const openNav = () => {
+        navToggle.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('nav-open');
+    };
+
+    const closeNav = () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+    };
+
+    // Toggle nav open/close on button click
+    navToggle.addEventListener('click', (e) => {
+        e.stopPropagation(); // Stop click from bubbling to document
+        const isExpanded = document.body.classList.contains('nav-open');
+        if (isExpanded) {
+            closeNav();
+        } else {
+            openNav();
+        }
     });
 
     // Close nav when a link is clicked
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            document.body.classList.remove('nav-open');
-            navToggle.setAttribute('aria-expanded', 'false');
+            closeNav();
         });
+    });
+
+    // --- FIX 3: Click outside to close ---
+    document.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('nav-open')) {
+            return; // Nav is already closed, do nothing
+        }
+
+        // Close if click is NOT on the nav toggle or inside the nav menu
+        if (!navToggle.contains(e.target) && !nav.contains(e.target)) {
+            closeNav();
+        }
+    });
+    
+    // Stop clicks *inside* the nav from bubbling to the document
+    nav.addEventListener('click', (e) => {
+        e.stopPropagation();
     });
 }
 

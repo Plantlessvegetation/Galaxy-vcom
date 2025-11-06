@@ -85,6 +85,8 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
+    /* === FIX 2: PREVENT HORIZONTAL SCROLL === */
+    overflow-x: hidden;
 }
 
 /* --------------------------------------------
@@ -356,6 +358,7 @@ Header & Navigation
     transition: transform var(--transition-med), visibility var(--transition-med);
     padding: var(--spacing-lg);
     visibility: hidden;
+    z-index: 1000; /* Ensure nav is above content */
 }
 
 .nav__list {
@@ -509,73 +512,27 @@ Hero Section
     height: 1.125rem;
 }
 
-/* Hero Visual (CSS Shapes) */
+/* === MODIFIED HERO VISUAL STYLES === */
 .hero__visual {
-    display: none; /* Hidden on mobile */
+    display: block; /* <-- FIX 1: WAS 'none', NOW VISIBLE ON MOBILE */
     position: relative;
-    min-height: 400px;
     animation-delay: 300ms;
+    padding: var(--spacing-lg) 0; /* Added padding for mobile view */
 }
 
-.hero__shape {
-    position: absolute;
-    border-radius: var(--border-radius-lg);
-    background-color: var(--color-accent);
-}
-
-.hero__shape--1 {
-    width: 70%;
-    height: 350px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    top: 0;
-    left: 10%;
-    transform: rotate(-6deg);
-    box-shadow: var(--shadow-md);
-    padding: var(--spacing-md);
-}
-.hero__shape-sub {
-    border-radius: var(--border-radius-sm);
-    background-color: var(--color-surface-alt);
-}
-.hero__shape-sub--1 {
-    height: 40px;
-    width: 80%;
-    margin-bottom: var(--spacing-md);
-}
-.hero__shape-sub--2 {
-    height: 200px;
+.hero__image {
     width: 100%;
+    height: auto;
+    max-width: 450px; /* Control max size */
+    margin: 0 auto; /* Center on mobile */
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transform: rotate(3deg); /* Add a slight rotation */
 }
 
-.hero__shape--2 {
-    width: 55%;
-    height: 300px;
-    background-color: var(--color-accent-light);
-    border: 1px solid var(--color-accent-border);
-    top: 50px;
-    left: 30%;
-    transform: rotate(4deg);
-    box-shadow: var(--shadow-sm);
-}
+/* === REMOVED ALL .hero__shape... STYLES (they caused overflow) === */
 
-/* === THIS IS THE ONLY ADDED CSS === */
-.hero__image-replacement {
-    background: transparent !important; /* Override shape background */
-    border: 1px solid var(--color-border) !important; /* Add a subtle border like the other shape */
-    object-fit: cover; /* This will make your 1:1 image fill the non-1:1 box */
-}
-/* === END OF ADDED CSS === */
-
-
-.hero__shape--3 {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: var(--color-accent);
-    bottom: 20px;
-    left: 5%;
-}
 
 /* Hero Desktop Layout */
 @media (min-width: 992px) {
@@ -583,7 +540,13 @@ Hero Section
         grid-template-columns: 1fr 1fr;
     }
     .hero__visual {
-        display: block;
+        display: flex; /* Use flex to center image on desktop */
+        align-items: center;
+        justify-content: center;
+        padding: 0; /* Remove mobile padding */
+    }
+    .hero__image {
+        transform: rotate(4deg); /* Slightly different rotation on desktop */
     }
     .hero__headline {
         font-size: 3.5rem; /* 56px */
